@@ -20,16 +20,16 @@
 package com.ibm.domain.scanning;
 
 import app.bootstrap.core.ddd.IValueObject;
-import com.ibm.domain.scanning.errors.InvalidGitUrl;
+import com.ibm.domain.scanning.errors.InvalidScanUrl;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 
 public record ScanRequest(
-        @Nonnull GitUrl gitUrl, @Nonnull Revision revision, @Nullable String subFolder)
+        @Nonnull ScanUrl scanUrl, @Nonnull Revision revision, @Nullable String subFolder)
         implements IValueObject {
 
     @Override
-    public void validate() throws InvalidGitUrl {
-        this.gitUrl.validate();
+    public void validate() throws InvalidScanUrl {
+        scanUrl.validate();
     }
 }
