@@ -26,6 +26,7 @@ import com.ibm.mapper.model.INode;
 import com.ibm.usecases.scanning.services.indexing.ProjectModule;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -36,7 +37,7 @@ public interface IScannerService extends Consumer<List<INode>> {
             @Nonnull GitUrl gitUrl,
             @Nonnull Revision revision,
             @Nonnull Commit commit,
-            @Nullable String subFolder,
+            @Nullable Path subFolder,
             @Nonnull List<ProjectModule> index)
             throws Exception;
 }
