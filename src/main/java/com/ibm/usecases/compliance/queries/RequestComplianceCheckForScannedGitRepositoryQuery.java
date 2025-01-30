@@ -25,8 +25,5 @@ import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 
 public record RequestComplianceCheckForScannedGitRepositoryQuery(
-        @Nonnull String policyIdentifier,
-        @Nonnull String gitUrl,
-        @Nullable String commit,
-        @Nullable String packageFolder)
+        @Nonnull String policyIdentifier, @Nonnull String gitUrl, @Nullable String commit)
         implements IQuery<ComplianceResult> {}
